@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VENGEANCE</title>
+<h1 id="typing"></h1>
+    <link rel="stylesheet" href="Style.css">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+  <body>
+<video autoplay muted loop id="bgvideo">
+  <source src="Batman.mp4" type="video/mp4">
+</video>
+  <h1>VENGEANCE</h1>
+    <p><a href="https://en.wikipedia.org/wiki/Batman" target=_self title="VENGEANCE"><b>BATMAN</b></a></p>
+    <div class="slider">
+    <div class="slides">
+      <img src="Real.jpg" onclick="openImg(this)">
+      <img src="No.jpg" onclick="openImg(this)">
+      <img src="Sup.jpg" onclick="openImg(this)">
+      <img src="Bat.jpg" onclick="openImg(this)">
+      <img src="Cold.jpg" onclick="openImg(this)">
+    </div>
+    </div>
+<!-- Fullscreen overlay -->
+<div id="overlay" onclick="closeImg()">
+  <img id="fullimg">
+</div>
+    <br>
+<script>
+    /* Image slider */
+    let startX = 0;
+    let currentSlide = 0;
+    const slides = document.querySelector(".slides");
+    const total = document.querySelectorAll(".slides img").length;
+
+    slides.addEventListener("touchstart", e => {
+      startX = e.touches[0].clientX;
+    });
+
+    slides.addEventListener("touchend", e => {
+      let diff = startX - e.changedTouches[0].clientX;
+      if (diff > 50 && currentSlide < total - 1) {
+        currentSlide++;
+      } else if (diff < -50 && currentSlide > 0) {
+        currentSlide--;
+      }
+      slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+    });
+    /* Image fullscreen */
+    function openImg(img) {
+      document.getElementById("overlay").style.display = "flex";
+      document.getElementById("fullimg").src = img.src;
+history.pushState({overlay: true}, "");
+    }
+    function closeImg() {
+      document.getElementById("overlay").style.display = "none";
+    }
+window.addEventListener("popstate", e => {
+  closeImg();
+});
+function shakeScreen() {
+  document.body.classList.add("shake");
+  setTimeout(() => {
+    document.body.classList.remove("shake");
+  }, 500);
+}
+const text = "BUT THEY DON'T KNOW WHERE I AM";
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 100);
+  }
+}
+
+typeEffect();
+function toggleMode() {
+  document.body.classList.toggle("light-mode");
+}
+function toggleMusic() {
+  const music = document.getElementById("batmusic");
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+const questions = [
+  {
+    q: "What is Batman's real name?",
+    options: ["Bruce Wayne", "Clark Kent", "Tony Stark", "Barry Allen"],
+    answer: 0
+  },
+  {
+    q: "Which city does Batman protect?",
+    options: ["Metropolis", "Central City", "Gotham", "Star City"],
+    answer: 2
+  },
+  {
+    q: "Who killed Batman's parents?",
+    options: ["Joker", "Joe Chill", "Bane", "Ra's al Ghul"],
+    answer: 1
+  },
+  {
+    q: "What is Batman's butler's name?",
+    options: ["James", "Alfred", "Edwin", "Thomas"],
+    answer: 1
+  },
+  {
+    q: "What is Batman's vehicle called?",
+    options: ["Batplane", "Batmobile", "Batcycle", "Batwing"],
+    answer: 1
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+
+function startQuiz() {
+  currentQ = 0;
+  score = 0;
+  document.getElementById("score").innerHTML = "";
+  showQuestion();
+}
+
+function showQuestion() {
+  if (currentQ >= questions.length) {
+    endQuiz();
+    return;
+  }
+  const q = questions[currentQ];
+  document.getElementById("question").innerHTML = q.q;
+  let optionsHTML = "";
+  q.options.forEach((opt, i) => {
+    optionsHTML += `<button type="button" onclick="checkAnswer(${i})">${opt}</button>`;
+  });
+  document.getElementById("options").innerHTML = optionsHTML;
+}
+
+function checkAnswer(selected) {
+  if (selected === questions[currentQ].answer) {
+    score++;
+  }
+  currentQ++;
+  showQuestion();
+}
+
+function endQuiz() {
+  document.getElementById("question").innerHTML = "";
+  document.getElementById("options").innerHTML = "";
+  if (score === 5) {
+    document.getElementById("score").innerHTML = "5/5 — YOU ARE BATMAN!";
+  } else if (score >= 3) {
+    document.getElementById("score").innerHTML = score + "/5 — Good job Robin! 🦇";
+  } else {
+    document.getElementById("score").innerHTML = score + "/5 — Leave quiz before quiz leaves you! 🃏";
+  }
+}
+  </script>
+  
+<form action="https://formspree.io/f/xaqkwgvp" method="POST">
+        <div>
+        <label for="name"<p><b><i>Favorite superhero</i></b></p>:</label>
+        <input type="text" id="name" name="name" required>
+        </div>
+        <br>
+        <div>
+        <label for"name"<p><b><i>Favorite Villian</i></b></p>:</label>
+        <input type="text" id="name" name="name" required>
+        </div>
+        <br>
+        <div>
+          <label for"name"<p><b><i>Worst superhero</i></b></p>:</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <br>
+        <div>
+        <label for"name" <p><b><i>Worst Villian</i></b></p>:</label>
+        <input type="text" id="name" name="name">
+        </div>
+        <br>
+        <div>
+          <label for"description" <p><b><i>Say smtg about yourself</i></b></p>:<label>
+          <input type="text" id="description" name="description">
+        </div>
+        <br>
+        <div>
+        <label <b><i>DC</i></b></label>
+        <input type="radio" name="title">
+        <label <b><i>MARVEL</i></b></label>
+        <input type="radio" name="title">
+        <label <b><i>NOTHING</i></b></label>
+        <input type="radio" name="title">
+        </div>
+        <br>
+        <div>
+          <button type="reset" style=color:white;width:100px;height;40px" <p><i>Reset</p></i>
+          </button>
+        </div>
+        <div>
+        <button type="submit" style=color:white;width:130px;height;80px"onclick="shakeScreen()"<p><i>Submit</p></i>
+        </button>
+<button type="button" onclick="toggleMode()">Light mode</button>
+<audio id="batmusic" src="batman.mp3" loop></audio>
+<button type="button" onclick="toggleMusic()">MUSIC</button>
+      </form>
+<div class="quiz-box">
+  <h2 id="quiz-title">Batman Quiz</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <p id="score"></p>
+  <button type="button" onclick="startQuiz()">Start Quiz</button>
+</div>
+  </body>
+</html>
